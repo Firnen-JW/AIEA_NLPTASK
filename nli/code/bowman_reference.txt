@@ -1,0 +1,3 @@
+Bowman/LSTM, checkpoint 6, SNLI dev
+all rows: 10000 accuracy: 0.7753
+labeled rows: 9842 accuracy: 0.7877

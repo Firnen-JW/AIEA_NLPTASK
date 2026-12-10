@@ -28,7 +28,9 @@ import data.analysis
 
 
 GLOBALS = {}
-
+# helper function to help with additional cores
+def _init_worker(g):
+    GLOBALS.update(g)
 
 def save_with_acts(preds, acts, fname):
     preds_to_save = preds.copy()
@@ -507,12 +509,16 @@ def search_feats(acts, states, feats, weights, dataset):
     mp_args = [(u,) for u in units]
 
     if settings.PARALLEL < 1:
-        pool_cls = util.FakePool
+        pool_obj = util.FakePool(settings.PARALLEL)
     else:
-        pool_cls = mp.Pool
+        pool_obj = mp.Pool(
+            settings.PARALLEL,
+            initializer=_init_worker,
+            initargs=(dict(GLOBALS),),
+        )
 
     n_done = 0
-    with pool_cls(settings.PARALLEL) as pool, tqdm(
+    with pool_obj as pool, tqdm(
         total=len(units), desc="Units"
     ) as pbar:
         for res in pool.imap_unordered(ioufunc, mp_args):
