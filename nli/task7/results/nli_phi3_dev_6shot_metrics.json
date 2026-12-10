@@ -1,0 +1,21 @@
+{
+  "model": "microsoft/Phi-3-mini-4k-instruct",
+  "shots": 6,
+  "n": 9842,
+  "accuracy": 0.8108108108108109,
+  "accuracy_on_parsed": 0.8109756097560976,
+  "unparsed": 2,
+  "confusion": {
+    "contradiction->contradiction": 3168,
+    "contradiction->entailment": 15,
+    "contradiction->neutral": 95,
+    "entailment->UNPARSED": 2,
+    "entailment->contradiction": 129,
+    "entailment->entailment": 3087,
+    "entailment->neutral": 111,
+    "neutral->contradiction": 1030,
+    "neutral->entailment": 480,
+    "neutral->neutral": 1725
+  },
+  "majority_baseline": 0.3382442592968909
+}
